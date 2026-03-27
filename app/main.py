@@ -18,6 +18,20 @@ from app.api.routes import router
 # title is used in Swagger UI (API docs)
 app = FastAPI(title=settings.PROJECT_NAME)
 
+# Define a GET endpoint for "/favicon.ico"
+# Browsers automatically request this url to load the tab icon (favicon)
+@app.get("/favicon.ico")
+
+# Function that will handle the favicon request
+# Name can be anything, here, it's 'favicon'
+def favicon():
+    
+    # Return an empty JSON response
+    # Since we are not providing an actual icon file
+    # This prevents FastAPI from returning a 404 error
+    return {}
+
+
 # Add CORS Middleware to app
 # Middleware = runs between request and response
 app.add_middleware(
